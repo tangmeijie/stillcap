@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved.bak
+
+# 签名证书与密钥（不进仓库）
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+
+# 本机配置
+.env
+.env.*
+*.local.*
