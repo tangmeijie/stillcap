@@ -64,6 +64,6 @@
 
 只能参考交互，不能借代码。
 
-- [CleanShot X](https://cleanshot.com)：截后卡片、录屏流程的标杆。付费。
+- [CleanShot X](https://cleanshot.com)：截后卡片、录屏流程的标杆。付费。作者目前的主力截图工具，试用阶段作为基准，见[试用记录](2026-12-trial.md)。
 - [Shottr](https://shottr.cc)：启动快，放大镜和取色好用。
 - [Snipaste](https://www.snipaste.com)：钉图和原地标注的代表。
