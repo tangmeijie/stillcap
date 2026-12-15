@@ -50,7 +50,7 @@
   ```
 
   编译结果在 `build/DerivedData/Build/Products/Debug/Stillcap.app`。工程结构和编译设置见 [技术方案](docs/tech/architecture.md#工程结构)；改编译设置优先改 `Config/*.xcconfig`。
-- 屏幕录制权限绑定签名。开发构建使用固定的本地签名证书，不用临时签名，否则每次编译都要重新授权。
+- 屏幕录制权限绑定签名。开发构建用作者免费 Apple 账号的开发证书签名，写在 `Config/Signing.local.xcconfig`（不进仓库），不用临时签名，否则每次编译都要重新授权。签名报证书无效时，先向苹果在线查是否被吊销，做法见[技术方案](docs/tech/architecture.md#开发环境)。
 - 完成前说明哪些已验证（编译、测试、实际操作），哪些还没验证。
 
 ## 开发手记

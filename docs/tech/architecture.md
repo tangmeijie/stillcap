@@ -54,7 +54,11 @@ Config/              编译设置（xcconfig 文本文件），改设置优先�
 
 - 作者的 Mac 装了 Xcode 27.2，但 `xcode-select` 指向 Command Line Tools。命令行构建时用 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`，不改全局设置。
 - 如果命令行编译提示没有同意 Xcode 许可协议，在「终端」里运行一次 `sudo xcodebuild -license accept`（需要开机密码）。
-- 屏幕录制权限跟代码签名绑定。开发时在「钥匙串访问」里生成一个固定的自签名证书，所有开发构建都用它签名，重新编译后不用重新授权。参考 [Snapzy 的做法](https://github.com/duongductrong/Snapzy/blob/master/docs/SELF_SIGNED_CERT.md)。
+- 屏幕录制权限跟代码签名绑定。临时签名每次编译都不一样，系统会当成新 App，要重新授权；所以本机开发用固定的证书签名：
+  - 用免费 Apple 账号在 Xcode → 设置 → Apple 账户 → 管理证书里生成「Apple Development」证书（[D-006](../decisions.md#d-006-暂不购买苹果开发者会员)）。
+  - 把证书编号和团队编号写进 `Config/Signing.local.xcconfig`（不进仓库），写法见 `Config/Signing.example.xcconfig`。
+  - 钥匙串里可能有好几张同名证书（旧的被吊销后不会自动删除），所以按 40 位证书编号指定，不按名字。钥匙串显示「有效」不一定准，可以用 `security verify-cert -c 证书.pem -p codeSign -R ocsp` 向苹果在线确认。
+  - 2026-12-15 验证：改代码重新编译后，新版本仍满足旧版本签名里的「指定要求」（designated requirement，系统用来认定是不是同一个 App 的规则），授权不会丢。实际授权流程在 #6 做权限引导时再验证一遍。
 - 不购买苹果开发者会员，见 [D-006](../decisions.md#d-006-暂不购买苹果开发者会员)。
 
 ## 第三方代码
