@@ -25,6 +25,23 @@
 - **代码组织**：App 外壳加若干本地 Swift 包，分别负责截图、选区遮罩、标注、钉图、提取文字、录屏、导出和设置。可参考 [Capso](https://github.com/lzhgus/Capso) 的拆分方式。
 - **一套绘制逻辑**：屏幕显示和导出图片用同一套绘制代码，避免「看到的和导出的不一样」。
 - **权限只要两个**：屏幕录制（必需），麦克风（用到时才请求）。
+- **不开沙盒**：沙盒（App Sandbox）是苹果限制 App 能访问哪些文件和系统功能的机制，上架 App Store 必须开。Stillcap 不上架，保存到任意文件夹、开机启动、全局快捷键等功能不开沙盒更简单。打开了加固运行时（Hardened Runtime），防止运行时被注入代码。
+
+## 工程结构
+
+```
+Stillcap.xcodeproj   Xcode 工程；共享的编译方案 Stillcap，含 App 和测试
+Stillcap/            App 代码。文件夹和工程同步，新文件放进来就会自动编译
+StillcapTests/       单元测试，用苹果的 Swift Testing
+Config/              编译设置（xcconfig 文本文件），改设置优先改这里而不是在 Xcode 里点
+  Project.xcconfig   全部目标共用：最低系统 26.0、Swift 6、版本号
+  App.xcconfig       App 本体：标识 io.github.tangmeijie.stillcap、加固运行时、默认主线程
+  Tests.xcconfig     测试：在 App 进程里运行
+  Signing.xcconfig   签名：默认临时签名；有 Signing.local.xcconfig 时用本机证书
+```
+
+- 开发语言（Xcode 里的 Development Region）设为简体中文；界面文字用字符串目录（String Catalog）管理，以后加英文只需补翻译。
+- 功能多起来以后，再按「代码组织」拆出本地 Swift 包。
 
 ## 几个实现要点
 
@@ -36,6 +53,7 @@
 ## 开发环境
 
 - 作者的 Mac 装了 Xcode 27.2，但 `xcode-select` 指向 Command Line Tools。命令行构建时用 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`，不改全局设置。
+- 如果命令行编译提示没有同意 Xcode 许可协议，在「终端」里运行一次 `sudo xcodebuild -license accept`（需要开机密码）。
 - 屏幕录制权限跟代码签名绑定。开发时在「钥匙串访问」里生成一个固定的自签名证书，所有开发构建都用它签名，重新编译后不用重新授权。参考 [Snapzy 的做法](https://github.com/duongductrong/Snapzy/blob/master/docs/SELF_SIGNED_CERT.md)。
 - 不购买苹果开发者会员，见 [D-006](../decisions.md#d-006-暂不购买苹果开发者会员)。
 

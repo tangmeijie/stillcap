@@ -1,0 +1,24 @@
+// App 本体的设置
+
+#include "Signing.xcconfig"
+
+PRODUCT_NAME = Stillcap
+PRODUCT_BUNDLE_IDENTIFIER = io.github.tangmeijie.stillcap
+
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = Stillcap
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.productivity
+INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026 tangmeijie. MIT License.
+
+// 不在 App Store 发布，暂不开沙盒，理由见 docs/tech/architecture.md
+ENABLE_APP_SANDBOX = NO
+// 加固运行时（Hardened Runtime）：限制运行时被注入代码，将来做公证也需要
+ENABLE_HARDENED_RUNTIME = YES
+
+// 代码默认在主线程运行，需要后台处理的地方再单独标出来
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+
+ENABLE_PREVIEWS = YES
+COMBINE_HIDPI_IMAGES = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks

@@ -1,0 +1,15 @@
+// 本机签名设置的模板。
+// 复制为同目录下的 Signing.local.xcconfig（不进仓库），再填入下面两项。
+//
+// 查自己的证书：在终端运行
+//   security find-identity -v -p codesigning
+// 找到 "Apple Development: …" 那一行，前面那串 40 位字符就是证书编号。
+// 用免费的 Apple 账号在 Xcode 里登录一次，就会生成这种证书。
+// 同名证书可能有好几张（比如旧的被吊销了），所以用编号而不是名字。
+//
+// 团队编号（10 位）：在 Xcode → 设置 → Apple 账户里能看到，
+// 或运行下面的命令，在输出的 OU= 后面：
+//   security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
+
+CODE_SIGN_IDENTITY = 0000000000000000000000000000000000000000
+DEVELOPMENT_TEAM = XXXXXXXXXX

@@ -40,8 +40,16 @@
 
 ## 构建与验证
 
-- Xcode 工程在 M0 建立后，在这里补上构建和测试命令。
 - 本机 `xcode-select` 可能指向 Command Line Tools。命令行构建时用 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` 指定 Xcode，不要改全局设置。
+- 编译和测试（在仓库根目录）：
+
+  ```sh
+  export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+  xcodebuild -project Stillcap.xcodeproj -scheme Stillcap -derivedDataPath build/DerivedData build
+  xcodebuild -project Stillcap.xcodeproj -scheme Stillcap -derivedDataPath build/DerivedData test
+  ```
+
+  编译结果在 `build/DerivedData/Build/Products/Debug/Stillcap.app`。工程结构和编译设置见 [技术方案](docs/tech/architecture.md#工程结构)；改编译设置优先改 `Config/*.xcconfig`。
 - 屏幕录制权限绑定签名。开发构建使用固定的本地签名证书，不用临时签名，否则每次编译都要重新授权。
 - 完成前说明哪些已验证（编译、测试、实际操作），哪些还没验证。
 

@@ -1,0 +1,14 @@
+// 签名设置。
+//
+// 默认用临时签名（-），任何人、包括 GitHub 自动编译都能直接编译。
+// 但临时签名每次编译都不一样，macOS 会把它当成新 App，屏幕录制权限要重新授权。
+//
+// 本机开发时：把 Signing.example.xcconfig 复制为 Signing.local.xcconfig，
+// 填入自己的证书。Signing.local.xcconfig 不进仓库。
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+PROVISIONING_PROFILE_SPECIFIER =
+
+#include? "Signing.local.xcconfig"

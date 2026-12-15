@@ -1,0 +1,13 @@
+// 单元测试的设置。测试在 App 进程里运行，可以直接访问 App 的代码。
+
+#include "Signing.xcconfig"
+
+PRODUCT_NAME = $(TARGET_NAME)
+PRODUCT_BUNDLE_IDENTIFIER = io.github.tangmeijie.stillcap.tests
+GENERATE_INFOPLIST_FILE = YES
+
+TEST_HOST = $(BUILT_PRODUCTS_DIR)/Stillcap.app/Contents/MacOS/Stillcap
+BUNDLE_LOADER = $(TEST_HOST)
+
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks @loader_path/../Frameworks
