@@ -1,0 +1,19 @@
+# 根目录只开放资产目录与这份规则。
+/*
+!/.gitignore
+!/artifacts/
+
+# 保留 Artideck 启动时会自动补写的原始规则。自定义规则须排在其后。
+config.json
+artifacts/*
+!artifacts/document/
+artifacts/document/*/.artifact-id
+
+# 收录各类草稿的完整源目录，包括页面、素材、批注及评审记录。
+!/artifacts/*/
+!/artifacts/*/*/**/config.json
+
+# 画板访问标识和服务运行状态由每台机器重新生成。
+/artifacts/.*/
+/artifacts/*/*/.artifact-id
+.cache/

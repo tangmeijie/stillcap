@@ -24,6 +24,7 @@ A native macOS screenshot tool: capture, annotate, pin, extract text and record,
 ## 文档
 
 - [产品需求](docs/product/PRD.md)
+- [设计规范](docs/design/README.md)
 - [版本规划](docs/roadmap.md)
 - [技术方案](docs/tech/architecture.md)
 - [决策记录](docs/decisions.md)

@@ -32,6 +32,12 @@
 - 文档和代码注释用中文，代码标识符用英文。
 - 文档按用户能看懂的说法写，少用缩写和术语；必须用术语时第一次出现给一句解释。
 
+## 设计
+
+- 关键界面和流程先在 Artideck 出 2～3 个方案，作者确认后再开发；菜单、设置页等简单界面直接用系统组件开发。哪些要出稿见 [docs/design/README.md](docs/design/README.md)。
+- 草稿存在 `.artideck/artifacts/`，跟仓库一起提交。新建或编辑草稿：在仓库根目录运行 `~/.local/bin/adeck start --background --no-open --artifact <类型>/<名称>`，改完运行 `adeck check`。
+- 先完全按苹果系统自带的风格做：系统组件、SF Symbols、macOS 26 玻璃材质，只挑需要的用。Stillcap 自己的风格等作者给参考后再加。草稿里不放其他产品的截图。
+
 ## 构建与验证
 
 - Xcode 工程在 M0 建立后，在这里补上构建和测试命令。

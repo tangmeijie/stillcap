@@ -3,6 +3,7 @@
 | 想了解 | 看这里 |
 |---|---|
 | 做什么、为谁做、有哪些需求 | [产品需求](product/PRD.md) |
+| 长什么样、怎么动、哪些界面要出设计稿 | [设计规范](design/README.md)，草稿在 Artideck（仓库根目录运行 `adeck`） |
 | 分几个版本、现在做到哪了 | [版本规划](roadmap.md)，以及 GitHub 的里程碑 |
 | 为什么这么定 | [决策记录](decisions.md) |
 | 怎么实现 | [技术方案](tech/architecture.md) |
