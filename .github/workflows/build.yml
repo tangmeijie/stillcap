@@ -1,0 +1,37 @@
+# 每次推送到 main 或提交合并请求时，自动编译并运行测试。
+# 这里没有作者的证书，用临时签名编译（见 Config/Signing.xcconfig）。
+name: 编译与测试
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 同一分支有新推送时，取消还没跑完的旧任务
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      DERIVED_DATA: build/DerivedData
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 选用最新的 Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: 编译并运行测试（调试版）
+        run: xcodebuild -project Stillcap.xcodeproj -scheme Stillcap -derivedDataPath "$DERIVED_DATA" test
+
+      - name: 编译正式版
+        run: xcodebuild -project Stillcap.xcodeproj -scheme Stillcap -configuration Release -derivedDataPath "$DERIVED_DATA" build
