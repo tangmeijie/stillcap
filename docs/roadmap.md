@@ -10,7 +10,8 @@
 - [x] 整理需求初稿（[PRD](product/PRD.md)）
 - [x] 建立 GitHub 仓库、里程碑和初始任务
 - [ ] 以 CleanShot X 为基准，试用 capcap 和 Capso，记录顺手和不顺手的地方（[试用记录](research/2026-12-trial.md)）
-- [ ] 根据试用结论确定交互方式（Q1）、最低系统（Q2）、截图后默认动作（Q3）
+- [ ] 根据试用结论确定交互方式（Q1）、截图后默认动作（Q3）
+- [x] 确定最低系统：macOS 26（[D-007](decisions.md#d-007-最低系统定为-macos-26)）
 - [ ] 连接 Notion，建立开发手记
 
 ## 版本

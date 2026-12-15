@@ -17,6 +17,7 @@
 | WebP 动图 | [libwebp](https://github.com/webmproject/libwebp)（BSD） | 2026-12-07 在作者的 Mac 上验证：系统能写 GIF、PNG、HEIC，不能写 WebP |
 | 预览和剪辑 | AVKit | 自带剪头尾的裁剪条 |
 | 开机启动 | ServiceManagement | |
+| 玻璃材质 | AppKit `NSGlassEffectView`，SwiftUI `glassEffect` | macOS 26 起提供；最低系统定为 26，所以不用准备旧版样式（[D-007](../decisions.md#d-007-最低系统定为-macos-26)） |
 
 ## 结构
 

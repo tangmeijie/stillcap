@@ -31,7 +31,7 @@ A native macOS screenshot tool: capture, annotate, pin, extract text and record,
 
 ## 系统要求
 
-macOS 15 及以上（暂定）。
+macOS 26 及以上。
 
 ## 许可证
 
