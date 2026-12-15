@@ -12,7 +12,7 @@
 - [ ] 以 CleanShot X 为基准，试用 capcap 和 Capso，记录顺手和不顺手的地方（[试用记录](research/2026-12-trial.md)）
 - [ ] 根据试用结论确定交互方式（Q1）、截图后默认动作（Q3）
 - [x] 确定最低系统：macOS 26（[D-007](decisions.md#d-007-最低系统定为-macos-26)）
-- [ ] 连接 Notion，建立开发手记
+- [x] 连接 Notion，建立开发手记
 - [ ] 设计基础：先按苹果系统风格定图标、动效规则（[设计规范](design/README.md)，草稿在 Artideck）
 
 ## 设计怎么介入
