@@ -1,6 +1,7 @@
 import AppKit
 import CoreGraphics
 import Observation
+import OSLog
 
 /// 屏幕录制权限（系统设置 → 隐私与安全性 → 录屏与系统录音）。
 ///
@@ -40,6 +41,7 @@ final class ScreenRecordingPermission {
         self.system = system
         self.defaults = defaults
         isGranted = system.preflight()
+        Log.permission.info("启动时屏幕录制权限：\(self.isGranted ? "已授权" : "未授权", privacy: .public)")
     }
 
     func refresh() {

@@ -5,10 +5,12 @@ import SwiftUI
 /// 常驻菜单栏，不显示程序坞图标（Info.plist 的 LSUIElement，在 Config/App.xcconfig 里设置）。
 @main
 struct StillcapApp: App {
-    @State private var permission = ScreenRecordingPermission()
+    /// 全局只建一个。SwiftUI 可能不止一次创建 App 结构，放在静态属性里可以避免重复创建。
+    private static let permission = ScreenRecordingPermission()
+    private var permission: ScreenRecordingPermission { Self.permission }
 
     init() {
-        permission.startObservingAppSwitches()
+        Self.permission.startObservingAppSwitches()
     }
 
     /// 单元测试会启动真的 App，这时不弹授权窗口
