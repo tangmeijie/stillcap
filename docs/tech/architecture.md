@@ -1,6 +1,6 @@
 # 技术方案（草稿）
 
-更新：2026-12-08。M0 开始前会再细化，并随实现更新。
+更新：2026-12-31。随 M0 实现持续更新。
 
 ## 用什么实现
 
@@ -12,7 +12,7 @@
 | 提取文字 | Vision | 本机识别，支持中日韩 |
 | 钉图上选字 | VisionKit 实况文本 | 系统原生的选字、链接、二维码 |
 | 马赛克、模糊 | Core Image | |
-| 全局快捷键 | [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts)（MIT） | 不需要「辅助功能」权限 |
+| 全局快捷键 | 系统原生 Carbon 热键接口（`RegisterEventHotKey` / `CopySymbolicHotKeys`） | 不需要「辅助功能」权限，零第三方依赖，可直接查询系统当前启用的快捷键做冲突提醒 |
 | GIF | 系统 ImageIO | 不加依赖 |
 | WebP 动图 | [libwebp](https://github.com/webmproject/libwebp)（BSD） | 2026-12-07 在作者的 Mac 上验证：系统能写 GIF、PNG、HEIC，不能写 WebP |
 | 预览和剪辑 | AVKit | 自带剪头尾的裁剪条 |
