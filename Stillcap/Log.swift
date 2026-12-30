@@ -8,4 +8,6 @@ enum Log {
     private static let subsystem = "io.github.tangmeijie.stillcap"
 
     static let permission = Logger(subsystem: subsystem, category: "permission")
+    static let shortcuts = Logger(subsystem: subsystem, category: "shortcuts")
+    static let settings = Logger(subsystem: subsystem, category: "settings")
 }
