@@ -1,4 +1,5 @@
 import Carbon.HIToolbox
+import Foundation
 import Testing
 @testable import Stillcap
 
@@ -99,5 +100,47 @@ struct ShortcutTests {
         #expect(fake.active.count == 2)
         fake.handler?(ShortcutAction.captureOCR.hotKeyID)
         #expect(triggered == [.captureArea, .captureOCR])
+    }
+
+    @Test func 触发快捷键时未授权则引导授权_已授权则执行操作() {
+        var isGranted = false
+        let permission = ScreenRecordingPermission(
+            system: .init(preflight: { isGranted }, request: { false }, openSettings: {}),
+            defaults: UserDefaults(suiteName: "CoordinatorTests-\(UUID().uuidString)")!
+        )
+        let settings = AppSettings(defaults: UserDefaults(suiteName: "CoordinatorSettings-\(UUID().uuidString)")!)
+        var registeredCount = 0
+        let center = GlobalHotKeyCenter(
+            backend: .init(
+                installHandler: { _ in true },
+                register: { _, _ in registeredCount += 1; return true },
+                unregister: { _ in },
+                unregisterAll: {}
+            )
+        )
+
+        var permissionPrompts = 0
+        var performed: [(ShortcutAction, KeyCombo?)] = []
+        let coordinator = AppActionCoordinator(
+            permission: permission,
+            settings: settings,
+            hotKeyCenter: center,
+            onRequirePermission: { permissionPrompts += 1 },
+            onPerformAction: { action, combo in performed.append((action, combo)) }
+        )
+
+        coordinator.start()
+        #expect(registeredCount == 2)
+
+        coordinator.trigger(.captureArea)
+        #expect(permissionPrompts == 1)
+        #expect(performed.isEmpty)
+
+        isGranted = true
+        coordinator.trigger(.captureOCR)
+        #expect(permissionPrompts == 1)
+        #expect(performed.count == 1)
+        #expect(performed[0].0 == .captureOCR)
+        #expect(performed[0].1 == .optionQ)
     }
 }

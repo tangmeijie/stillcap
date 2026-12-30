@@ -1,10 +1,13 @@
 import SwiftUI
 
-/// 菜单栏图标点开后的菜单（SYS-01）。截图等功能从 M1 起陆续加进来。
+/// 菜单栏图标点开后的菜单（SYS-01）。
 struct MenuBarContent: View {
     @Environment(ScreenRecordingPermission.self) private var permission
+    @Environment(AppSettings.self) private var settings
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
+
+    let onTriggerAction: (ShortcutAction) -> Void
 
     var body: some View {
         if !permission.isGranted {
@@ -14,6 +17,12 @@ struct MenuBarContent: View {
             }
             Divider()
         }
+
+        ForEach(ShortcutAction.allCases) { action in
+            shortcutMenuButton(for: action)
+        }
+
+        Divider()
 
         Button("设置…") {
             openSettings()
@@ -30,5 +39,20 @@ struct MenuBarContent: View {
 
         Button("退出 Stillcap") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
+    }
+
+    @ViewBuilder
+    private func shortcutMenuButton(for action: ShortcutAction) -> some View {
+        let combo = settings.shortcut(for: action)
+        if let combo, let keyEquivalent = combo.swiftUIKeyEquivalent {
+            Button(action.title, systemImage: action.systemImage) {
+                onTriggerAction(action)
+            }
+            .keyboardShortcut(keyEquivalent, modifiers: combo.modifiers.swiftUIEventModifiers)
+        } else {
+            Button(action.title, systemImage: action.systemImage) {
+                onTriggerAction(action)
+            }
+        }
     }
 }
